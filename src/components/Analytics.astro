@@ -1,0 +1,28 @@
+---
+import VercelAnalytics from '@vercel/analytics/astro';
+
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+---
+
+<VercelAnalytics />
+{
+  gaId && (
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      // gtag.js is ~100KB; load it after the page is interactive so it never competes with LCP
+      const load = () => {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+        document.head.appendChild(s);
+      };
+      if (document.readyState === 'complete') setTimeout(load, 1500);
+      else window.addEventListener('load', () => setTimeout(load, 1500));
+    </script>
+  )
+}

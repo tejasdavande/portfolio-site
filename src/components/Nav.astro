@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+import { profile } from '../data/profile';
+import { cleanPath } from '../utils/inline';
+
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const path = cleanPath(Astro.url.pathname);
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="nav-brand" aria-label={`${profile.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">TD</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <div class="nav-links" id="nav-links">
+        {
+          links.map((l) => (
+            <a class="nav-link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          ))
+        }
+        <a class="nav-resume" href={profile.resume} target="_blank" rel="noopener" data-track="resume_download">
+          <Icon name="lucide:download" aria-hidden="true" /> Resume
+        </a>
+      </div>
+    </nav>
+    <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle menu" data-nav-toggle>
+      <Icon name="lucide:menu" aria-hidden="true" />
+    </button>
+  </div>
+</header>

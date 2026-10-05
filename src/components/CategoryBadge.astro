@@ -1,0 +1,12 @@
+---
+interface Props {
+  category: 'production' | 'enterprise' | 'open-source';
+  status?: 'live' | 'in-progress';
+}
+
+const { category, status } = Astro.props;
+const labels = { production: 'Production', enterprise: 'Enterprise', 'open-source': 'Open source' };
+---
+
+<span class={`badge badge-${category}`}>{labels[category]}</span>
+{status === 'in-progress' && <span class="badge badge-progress">In progress</span>}

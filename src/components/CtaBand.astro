@@ -1,0 +1,31 @@
+---
+import { Icon } from 'astro-icon/components';
+import { profile } from '../data/profile';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Hiring a backend developer?',
+  text = 'I build Node.js and NestJS systems that hold up in production. Happy to talk about backend roles, in Mumbai or remote.',
+} = Astro.props;
+---
+
+<section class="container" aria-label="Get in touch">
+  <div class="cta-band reveal">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href={`mailto:${profile.email}`} data-track="email_click">
+        <Icon name="lucide:mail" aria-hidden="true" /> Email me
+      </a>
+      <a class="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener" data-track="resume_download">
+        <Icon name="lucide:file-text" aria-hidden="true" /> Resume
+      </a>
+    </div>
+  </div>
+</section>

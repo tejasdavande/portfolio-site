@@ -1,0 +1,43 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+import CategoryBadge from './CategoryBadge.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const p = project.data;
+const Heading = headingLevel;
+const href = `/projects/${project.id}`;
+---
+
+<article class="project-card reveal" style={`--g:${p.accent}`}>
+  <div class="project-top">
+    <span class="project-icon" aria-hidden="true"><Icon name={p.icon} /></span>
+    <div class="project-badges"><CategoryBadge category={p.category} status={p.status} /></div>
+  </div>
+  <Heading><a href={href}>{p.title}</a></Heading>
+  <p>{p.summary}</p>
+  <div class="project-metric">
+    <b>{p.highlight.value}</b>
+    <span>{p.highlight.label}</span>
+  </div>
+  <ul class="tags" aria-label="Tech stack">
+    {p.stack.slice(0, 5).map((t) => <li>{t}</li>)}
+  </ul>
+  <div class="project-foot">
+    <span>Read case study</span>
+    {
+      p.github ? (
+        <a class="gh" href={p.github} target="_blank" rel="noopener" aria-label={`${p.title} source on GitHub`} data-track="outbound_github_repo">
+          <Icon name="mdi:github" />
+        </a>
+      ) : (
+        <Icon name="lucide:arrow-right" aria-hidden="true" />
+      )
+    }
+  </div>
+</article>
