@@ -1,0 +1,42 @@
+# Content updates
+
+Running record of what's on the site, when it changed, and what was left out on purpose.
+Read the latest entry and the "Not on the site yet" list before the next update.
+
+Source of truth for content: my private experience report (kept locally, not committed).
+The previous single-page site (`tejasdavande.github.io`) has its own log in that repo's `PORTFOLIO_UPDATES.md`.
+
+---
+
+## 2026-10-06 — first version
+
+Built as a multi-page Astro site to replace the single-page github.io site.
+
+- **Pages:** Home, About, Experience, Projects, 10 case studies, Skills, Contact, 404
+- **Case studies:** Content Creator Platform core backend, Media Processing Microservice, Email Notification Tier Service, Hefty Verse (client Hungama), Sales Intelligence & AI Analysis Backend, Retail AI Analytics & Retargeting, Media Processing Worker Service, Data Ingestion API Gateway, auth-gateway-service, async-media-pipeline
+- **Smaller projects (cards only):** File Upload Service, Healthcare Data Platform (client Dr. Reddy's), Serverless Forms, Voting Application, Sampark
+- **Numbers used:** 3+ years, 300+ endpoints, 4 microservices, 30K+ registered users, 800–1,000 concurrent at peak, 99.9% uptime, 85% latency cut, 80% load offloaded, 5K+ files/day, 90% email cut (144,800 → 14,600), 26.6K users analysed, 150+ migrations with zero data loss, <200ms geo search across 10K+ locations, 7–8% conversion uplift, 50+ permission rules, ₹8L+ GMV at 98% success, 600+ transactions/month, 800+ DAU, 4,000+ coupons/month at 60% redemption, 25% engagement lift
+- **Skills:** marked Core / Used in production / Working knowledge. RabbitMQ, PostgreSQL, Docker, Route 53 and Python are "working knowledge".
+- **Enterprise AI projects** use an "Enterprise" badge rather than "Production".
+- **Contact:** tejasdavande369@gmail.com, LinkedIn, GitHub, resume. No phone number on the site.
+
+## Not on the site yet
+
+| Item | Why not / when |
+|---|---|
+| Team size / leadership details | Deliberately left off the website (resume only) |
+| Client incident figures (refund amounts, duplicate-payout totals) | Client-sensitive. Covered in general terms only. |
+| ~40K API calls per peak cycle | Resume only |
+| Cost savings, DB size, test coverage, deploy frequency | Not measured yet. Don't add estimates. |
+| Showcase repos 3–7 | Add a case study each once the repo has real code on GitHub |
+| Technical blog posts | Planned. Biggest long-term source of search traffic. |
+
+## Rules for future updates
+
+- Never use internal client codenames anywhere: site, README, file names or commit messages.
+- Use 30K+ for platform users. Don't quote an older, smaller user count alongside it.
+- Team size and leadership details stay off the website (resume only).
+- Only list skills that can be defended in an interview. Mark depth honestly.
+- Keep the site, the resume PDF and LinkedIn consistent. When one changes, update the others.
+- Don't add numbers that weren't measured.
+- Add a dated entry here for every content change.
