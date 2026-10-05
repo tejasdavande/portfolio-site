@@ -1,0 +1,141 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { profile } from '../../data/profile';
+import { personId } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[i - 1] ?? null,
+      next: projects[i + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  prev: CollectionEntry<'projects'> | null;
+  next: CollectionEntry<'projects'> | null;
+}
+
+const { project, prev, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+
+const site = Astro.site!;
+const url = new URL(`/projects/${project.id}`, site).href;
+const crumbs = [
+  { name: 'Projects', path: '/projects' },
+  { name: p.title, path: `/projects/${project.id}` },
+];
+const work = p.github
+  ? {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${url}#project`,
+      name: p.title,
+      description: p.summary,
+      codeRepository: p.github,
+      programmingLanguage: 'TypeScript',
+      author: { '@id': personId(site) },
+      keywords: p.stack.join(', '),
+    }
+  : {
+      '@type': 'CreativeWork',
+      '@id': `${url}#project`,
+      name: p.title,
+      description: p.summary,
+      creator: { '@id': personId(site) },
+      keywords: p.stack.join(', '),
+    };
+const categoryLabel = { production: 'Production system', enterprise: 'Enterprise client project', 'open-source': 'Open-source project' }[p.category];
+---
+
+<BaseLayout title={`${p.title} — Case Study`} description={p.summary} crumbs={crumbs} schema={[work]}>
+  <header class="container case-head" style={`--g:${p.accent}`}>
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="badges"><CategoryBadge category={p.category} status={p.status} /></div>
+    <h1>{p.title}</h1>
+    <p class="lead">{p.summary}</p>
+    <div class="case-metrics">
+      <div class="card"><b>{p.highlight.value}</b><span>{p.highlight.label}</span></div>
+      {
+        p.metrics.map((m) => (
+          <div class="card">
+            <b>{m.value}</b>
+            <span>{m.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </header>
+
+  <div class="container case-layout">
+    <article class="prose">
+      <Content />
+
+      <nav class="case-nav" aria-label="More case studies">
+        {
+          prev ? (
+            <a class="card" href={`/projects/${prev.id}`}>
+              <small>← Previous</small>
+              <span>{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="card next" href={`/projects/${next.id}`}>
+              <small>Next →</small>
+              <span>{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    <aside class="card case-aside" aria-label="Project details">
+      <div>
+        <h2>Type</h2>
+        <p>{categoryLabel}{p.client && ` · client: ${p.client}`}</p>
+      </div>
+      <div>
+        <h2>My role</h2>
+        <p>{p.role}</p>
+      </div>
+      {
+        p.period && (
+          <div>
+            <h2>When</h2>
+            <p>{p.period}</p>
+          </div>
+        )
+      }
+      <div>
+        <h2>Stack</h2>
+        <ul class="tags">{p.stack.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      {
+        p.github && (
+          <a class="btn btn-primary" href={p.github} target="_blank" rel="noopener" data-track="outbound_github_repo">
+            <Icon name="mdi:github" aria-hidden="true" /> View source
+          </a>
+        )
+      }
+      <a class="btn btn-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${p.title}`)}`} data-track="email_click">
+        <Icon name="lucide:mail" aria-hidden="true" /> Ask me about it
+      </a>
+    </aside>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

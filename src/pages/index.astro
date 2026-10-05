@@ -1,0 +1,174 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { profile, heroRoles, metrics, highlights, experience, skills } from '../data/profile';
+import { boldToHtml } from '../utils/inline';
+
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const coreSkills = skills.flatMap((g) => g.items.filter(([, lvl]) => lvl === 'core').map(([name]) => name));
+const current = experience[0];
+---
+
+<BaseLayout
+  title="Tejas Davande — Backend Developer (Node.js, NestJS, AWS) in Mumbai"
+  description={profile.summary}
+  pageType="ProfilePage"
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="mesh mesh-1"></span>
+      <span class="mesh mesh-2"></span>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-layout">
+      <div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> Open to backend roles · Mumbai / Remote</span>
+        <h1>{profile.name}</h1>
+        <p class="hero-role">
+          Backend Developer (SDE-II) · I build <span class="role-rotate" data-roles={JSON.stringify(heroRoles)}>{heroRoles[0]}</span>
+        </p>
+        <p class="hero-intro">{profile.intro}</p>
+        <div class="hero-cta">
+          <a href="/projects" class="btn btn-primary">View projects <Icon name="lucide:arrow-right" aria-hidden="true" /></a>
+          <a href={profile.resume} class="btn btn-ghost" target="_blank" rel="noopener" data-track="resume_download">
+            <Icon name="lucide:download" aria-hidden="true" /> Download resume
+          </a>
+        </div>
+        <div class="socials">
+          <a href={profile.links.github} target="_blank" rel="noopener me" aria-label="GitHub" data-track="outbound_github"><Icon name="mdi:github" /></a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener me" aria-label="LinkedIn" data-track="outbound_linkedin"><Icon name="mdi:linkedin" /></a>
+          <a href={`mailto:${profile.email}`} aria-label="Email" data-track="email_click"><Icon name="lucide:mail" /></a>
+        </div>
+      </div>
+
+      <aside class="card glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">At a glance</h2>
+        <dl>
+          <div class="glance-row">
+            <Icon name="lucide:briefcase" aria-hidden="true" />
+            <div><dt>Current role</dt><dd>SDE-II at {profile.employer} · promoted Aug 2025</dd></div>
+          </div>
+          <div class="glance-row">
+            <Icon name="lucide:calendar-clock" aria-hidden="true" />
+            <div><dt>Experience</dt><dd>3+ years backend engineering</dd></div>
+          </div>
+          <div class="glance-row">
+            <Icon name="lucide:layers" aria-hidden="true" />
+            <div><dt>Core stack</dt><dd>Node.js · NestJS · TypeScript · MongoDB · Redis · BullMQ · AWS</dd></div>
+          </div>
+          <div class="glance-row">
+            <Icon name="lucide:sparkles" aria-hidden="true" />
+            <div><dt>Focus</dt><dd>Payments, media pipelines, AI analysis backends</dd></div>
+          </div>
+          <div class="glance-row">
+            <Icon name="lucide:map-pin" aria-hidden="true" />
+            <div><dt>Location</dt><dd>{profile.location}</dd></div>
+          </div>
+          <div class="glance-row">
+            <Icon name="lucide:mail" aria-hidden="true" />
+            <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`} data-track="email_click">{profile.email}</a></dd></div>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="impact-title">
+    <h2 id="impact-title" class="eyebrow">Impact in numbers</h2>
+    <div class="metrics" style="margin-top:1rem">
+      {
+        metrics.map((m) => (
+          <div class="card metric reveal">
+            <span class="metric-num" data-count data-target={m.value} data-suffix={m.suffix}>
+              {m.value}
+              {m.suffix}
+            </span>
+            <span class="metric-label">{m.label}</span>
+          </div>
+        ))
+      }
+    </div>
+    <ul class="highlights">
+      {
+        highlights.map((h) => (
+          <li class="card highlight reveal">
+            <b>{h.value}</b>
+            <span>{h.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="featured-title">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Selected work</span>
+        <h2 id="featured-title">Featured projects</h2>
+        <p>Production systems I built and run. Each one links to a case study covering the problem, the approach and the results.</p>
+      </div>
+      <a class="link-arrow" href="/projects">All projects <Icon name="lucide:arrow-right" aria-hidden="true" /></a>
+    </div>
+    <div class="projects-grid pair">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="exp-title">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Experience</span>
+        <h2 id="exp-title">Where I work</h2>
+      </div>
+      <a class="link-arrow" href="/experience">Full experience <Icon name="lucide:arrow-right" aria-hidden="true" /></a>
+    </div>
+    <div class="timeline">
+      {
+        experience.map((job, i) => (
+          <article class="card job reveal">
+            <div class="job-head">
+              <div>
+                <h3>{job.company}</h3>
+                <span class="job-loc">{job.location}</span>
+              </div>
+              <span class="job-period">{job.period}</span>
+            </div>
+            <ul class="roles">
+              {job.roles.map((r) => (
+                <li>
+                  <span>{r.title}</span>
+                  <span>{r.period}</span>
+                </li>
+              ))}
+            </ul>
+            {i === 0 && (
+              <ul class="bullets">
+                {current.groups.slice(0, 3).map((g) => (
+                  <li set:html={boldToHtml(g.points[0])} />
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="stack-title">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Tech stack</span>
+        <h2 id="stack-title">What I use every day</h2>
+      </div>
+      <a class="link-arrow" href="/skills">All skills <Icon name="lucide:arrow-right" aria-hidden="true" /></a>
+    </div>
+    <ul class="chips reveal" aria-label="Core skills">
+      {coreSkills.map((s) => <li class="chip"><span class="lvl lvl-core" aria-hidden="true"></span>{s}</li>)}
+    </ul>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

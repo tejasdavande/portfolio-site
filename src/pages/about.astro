@@ -1,0 +1,112 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { profile, education, community } from '../data/profile';
+
+const crumbs = [{ name: 'About', path: '/about' }];
+---
+
+<BaseLayout
+  title="About"
+  description="Tejas Davande is a Backend Developer (SDE-II) in Mumbai who moved from mechanical engineering into software and now builds Node.js, NestJS and AWS systems used by 30K+ people."
+  pageType="AboutPage"
+  crumbs={crumbs}
+>
+  <header class="container page-header">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>About me</h1>
+    <p class="lead">
+      I'm Tejas Davande, a Backend Developer (SDE-II) based in Mumbai. I design, build and run the server side of
+      products — APIs, queues, payments, media pipelines and, more recently, AI analysis backends.
+    </p>
+  </header>
+
+  <section class="container two-col" style="padding-bottom:3rem">
+    <div class="prose">
+      <h2>What I do</h2>
+      <p>
+        At <strong>{profile.employer}</strong>, a product engineering services company, I work across client projects —
+        a content creator platform, a gaming and e-commerce platform for <strong>Hungama</strong>, healthcare work for
+        <strong>Dr. Reddy's</strong>, and enterprise AI analytics products. I joined as an SDE I in August 2023 and was
+        promoted to SDE II in August 2025.
+      </p>
+      <p>
+        Day to day that means maintaining <strong>300+ REST endpoints across 4 production microservices</strong> for
+        30K+ registered users at 99.9% uptime, and owning features end to end: design, build, release and the production
+        support that follows.
+      </p>
+
+      <h2>How I work</h2>
+      <ul>
+        <li><strong>Move slow work off the request path.</strong> Queues and workers (BullMQ, Redis) are how API latency went from 8s to ~1.5s and how a media service took 80% of the load off the core server.</li>
+        <li><strong>Treat production data carefully.</strong> 150+ live data migrations with zero data loss — backups first, dry runs, and stopping early when the data doesn't look right.</li>
+        <li><strong>Make money paths boring.</strong> Idempotent payment webhooks with terminal-state guards, so a late "success" can't fulfil a cancelled order.</li>
+        <li><strong>Measure before and after.</strong> The email tier system started with an impact analysis across 26.6K users and went on to cut volume 90%.</li>
+      </ul>
+
+      <h2>From mechanical engineering to backend</h2>
+      <p>
+        I studied mechanical engineering and spent two and a half years in operations on Mumbai's Coastal Road project
+        before moving into software. Everything I know about backend engineering I learned on the job and applied straight
+        to production systems. I also build open-source projects on
+        <a href={profile.links.github} target="_blank" rel="noopener" data-track="outbound_github">GitHub</a> that show the
+        same patterns in public code.
+      </p>
+
+      <h2>Outside of code</h2>
+      <p>
+        I've been a {community.role.toLowerCase()} at the
+        <a href={community.url} target="_blank" rel="noopener">{community.org}</a> since {community.since},
+        {community.detail.charAt(0).toLowerCase() + community.detail.slice(1)}
+      </p>
+    </div>
+
+    <aside class="card facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Quick facts</h2>
+      <ul style="display:grid;gap:0.85rem">
+        <li><Icon name="lucide:briefcase" aria-hidden="true" /><span>{profile.level} at {profile.employer}</span></li>
+        <li><Icon name="lucide:calendar-clock" aria-hidden="true" /><span>3+ years backend engineering</span></li>
+        <li><Icon name="lucide:map-pin" aria-hidden="true" /><span>{profile.location}</span></li>
+        <li><Icon name="lucide:graduation-cap" aria-hidden="true" /><span>{education.degree} · {education.grade}</span></li>
+        <li><Icon name="lucide:languages" aria-hidden="true" /><span>{profile.languages.join(' · ')}</span></li>
+        <li><Icon name="lucide:mail" aria-hidden="true" /><a href={`mailto:${profile.email}`} data-track="email_click">{profile.email}</a></li>
+        <li><Icon name="mdi:linkedin" aria-hidden="true" /><a href={profile.links.linkedin} target="_blank" rel="noopener me" data-track="outbound_linkedin">linkedin.com/in/tejasdavande</a></li>
+        <li><Icon name="mdi:github" aria-hidden="true" /><a href={profile.links.github} target="_blank" rel="noopener me" data-track="outbound_github">github.com/tejasdavande</a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="container section" style="padding-top:0" aria-labelledby="edu-title">
+    <div class="section-head"><div><span class="eyebrow">Background</span><h2 id="edu-title">Education &amp; community</h2></div></div>
+    <div class="info-grid">
+      <div class="card info-card reveal">
+        <span class="info-icon"><Icon name="lucide:graduation-cap" aria-hidden="true" /></span>
+        <div>
+          <small>{education.period}</small>
+          <h3>{education.degree}</h3>
+          <p>{education.school} · {education.university} · {education.grade}</p>
+        </div>
+      </div>
+      <div class="card info-card reveal">
+        <span class="info-icon"><Icon name="lucide:laptop" aria-hidden="true" /></span>
+        <div>
+          <small>Self-taught · ongoing</small>
+          <h3>Backend engineering</h3>
+          <p>Node.js, NestJS, TypeScript, AWS and system design — learned on the job and applied directly in production.</p>
+        </div>
+      </div>
+      <div class="card info-card reveal">
+        <span class="info-icon"><Icon name="lucide:users" aria-hidden="true" /></span>
+        <div>
+          <small>Since {community.since}</small>
+          <h3>{community.role}, {community.org}</h3>
+          <p>{community.detail}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

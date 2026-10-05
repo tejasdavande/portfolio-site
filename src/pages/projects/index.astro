@@ -1,0 +1,111 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { otherProjects } from '../../data/profile';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  {
+    id: 'production',
+    title: 'Production systems',
+    text: 'Live systems I built and run at Ink In Caps, used by real customers every day.',
+  },
+  {
+    id: 'enterprise',
+    title: 'Enterprise AI & data backends',
+    text: 'Client backends for AI-powered sales intelligence, retail analytics, audio processing and secure data ingestion.',
+  },
+  {
+    id: 'open-source',
+    title: 'Open source',
+    text: 'Public repositories where you can read the code, the tests and the commit history.',
+  },
+] as const;
+
+const crumbs = [{ name: 'Projects', path: '/projects' }];
+const site = Astro.site!;
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: all.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/projects/${p.id}`, site).href,
+    name: p.data.title,
+  })),
+};
+---
+
+<BaseLayout
+  title="Projects & Case Studies"
+  description="Backend projects by Tejas Davande — production Node.js/NestJS systems, enterprise AI backends and open-source repos, each with the problem, approach and measured results."
+  pageType="CollectionPage"
+  crumbs={crumbs}
+  schema={[itemList]}
+>
+  <header class="container page-header">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Projects &amp; case studies</h1>
+    <p class="lead">
+      {all.length} backend projects, each with a write-up of what the problem was, what I built and what changed. Production
+      numbers are measured, not estimated.
+    </p>
+  </header>
+
+  {
+    groups.map((g) => {
+      const items = all.filter((p) => p.data.category === g.id);
+      return (
+        <section class="container" style="padding-bottom:3.5rem" aria-labelledby={`grp-${g.id}`}>
+          <div class="section-head">
+            <div>
+              <h2 id={`grp-${g.id}`}>{g.title}</h2>
+              <p>{g.text}</p>
+            </div>
+          </div>
+          <div class="projects-grid pair">
+            {items.map((p) => (
+              <ProjectCard project={p} />
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="container" style="padding-bottom:3.5rem" aria-labelledby="grp-other">
+    <div class="section-head">
+      <div>
+        <h2 id="grp-other">Smaller projects</h2>
+        <p>Earlier and smaller pieces of work.</p>
+      </div>
+    </div>
+    <div class="mini-grid">
+      {
+        otherProjects.map((p) => (
+          <article class="card mini reveal">
+            <div class="mini-head">
+              <h3>{p.title}</h3>
+              {p.github && (
+                <a href={p.github} target="_blank" rel="noopener" aria-label={`${p.title} on GitHub`} data-track="outbound_github_repo">
+                  <Icon name="mdi:github" />
+                </a>
+              )}
+            </div>
+            <p>{p.description}</p>
+            <ul class="tags">
+              {p.stack.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

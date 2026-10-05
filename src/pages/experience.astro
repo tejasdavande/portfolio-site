@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { experience, education } from '../data/profile';
+import { boldToHtml } from '../utils/inline';
+
+const crumbs = [{ name: 'Experience', path: '/experience' }];
+---
+
+<BaseLayout
+  title="Experience"
+  description="Work experience of Tejas Davande: SDE-II at Ink In Caps, Mumbai (promoted from SDE I in 2025) — Node.js, NestJS and AWS microservices, payments, media pipelines and AI backends."
+  crumbs={crumbs}
+>
+  <header class="container page-header">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Experience</h1>
+    <p class="lead">
+      3+ years of backend engineering at Ink In Caps, promoted from SDE I to SDE II in August 2025, after an earlier
+      career in operations.
+    </p>
+  </header>
+
+  <section class="container" style="padding-bottom:3rem">
+    <div class="timeline">
+      {
+        experience.map((job) => (
+          <article class="card job reveal">
+            <div class="job-head">
+              <div>
+                <h2>{job.company}</h2>
+                <span class="job-loc">{job.location}</span>
+              </div>
+              <span class="job-period">{job.period}</span>
+            </div>
+            <ul class="roles">
+              {job.roles.map((r) => (
+                <li>
+                  <span>{r.title}</span>
+                  <span>{r.period}</span>
+                </li>
+              ))}
+            </ul>
+            {job.note && <p class="job-note">{job.note}</p>}
+            {job.groups.map((g) => (
+              <div class="job-group">
+                {job.groups.length > 1 && <h4>{g.heading}</h4>}
+                <ul class="bullets">
+                  {g.points.map((pt) => (
+                    <li set:html={boldToHtml(pt)} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </article>
+        ))
+      }
+      <article class="card job reveal">
+        <div class="job-head">
+          <div>
+            <h2>{education.school}</h2>
+            <span class="job-loc">{education.university}</span>
+          </div>
+          <span class="job-period">{education.period}</span>
+        </div>
+        <ul class="roles"><li><span>{education.degree}</span><span>{education.grade}</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

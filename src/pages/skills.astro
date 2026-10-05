@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { skills, skillLevels, type SkillLevel } from '../data/profile';
+
+const crumbs = [{ name: 'Skills', path: '/skills' }];
+const levels = Object.entries(skillLevels) as [SkillLevel, string][];
+---
+
+<BaseLayout
+  title="Skills"
+  description="Technical skills of Tejas Davande: Node.js, NestJS, TypeScript, MongoDB, Redis, BullMQ, AWS, Elasticsearch, OpenAI and LangChain — marked by how much production use each has seen."
+  crumbs={crumbs}
+>
+  <header class="container page-header">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Skills &amp; tech stack</h1>
+    <p class="lead">
+      Grouped by area and marked honestly: what I use every day in production, what I've shipped with, and what I know
+      well enough to work with.
+    </p>
+  </header>
+
+  <section class="container" style="padding-bottom:3rem">
+    <div class="legend" aria-label="Legend">
+      {levels.map(([lvl, label]) => <span><span class={`lvl lvl-${lvl}`} aria-hidden="true"></span>{label}</span>)}
+    </div>
+    <div class="skills-grid">
+      {
+        skills.map((g, i) => (
+          <section class="card skill-card reveal" aria-labelledby={`sk-${i}`}>
+            <div class="skill-head">
+              <Icon name={g.icon} aria-hidden="true" />
+              <h2 id={`sk-${i}`} style="font-family:var(--font-head);font-size:1.05rem">{g.group}</h2>
+            </div>
+            <ul class="chips">
+              {g.items.map(([name, lvl]) => (
+                <li class="chip" title={skillLevels[lvl]}>
+                  <span class={`lvl lvl-${lvl}`} aria-hidden="true" />
+                  {name}
+                  <span class="sr-only">({skillLevels[lvl]})</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

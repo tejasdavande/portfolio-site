@@ -1,0 +1,82 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { profile } from '../data/profile';
+
+const crumbs = [{ name: 'Contact', path: '/contact' }];
+const cards = [
+  {
+    icon: 'lucide:mail',
+    title: 'Email',
+    text: profile.email,
+    href: `mailto:${profile.email}`,
+    track: 'email_click',
+    external: false,
+  },
+  {
+    icon: 'mdi:linkedin',
+    title: 'LinkedIn',
+    text: 'linkedin.com/in/tejasdavande',
+    href: profile.links.linkedin,
+    track: 'outbound_linkedin',
+    external: true,
+    me: true,
+  },
+  {
+    icon: 'mdi:github',
+    title: 'GitHub',
+    text: 'github.com/tejasdavande',
+    href: profile.links.github,
+    track: 'outbound_github',
+    external: true,
+    me: true,
+  },
+  {
+    icon: 'lucide:file-text',
+    title: 'Resume',
+    text: 'One-page PDF',
+    href: profile.resume,
+    track: 'resume_download',
+    external: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Tejas Davande, Backend Developer in Mumbai — email, LinkedIn, GitHub and resume. Open to backend engineering roles in Mumbai or remote."
+  pageType="ContactPage"
+  crumbs={crumbs}
+>
+  <header class="container page-header">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Get in touch</h1>
+    <p class="lead">
+      I'm open to backend engineering roles (Node.js / NestJS), in Mumbai or remote. Email is the fastest way to reach me.
+    </p>
+  </header>
+
+  <section class="container" style="padding-bottom:5rem">
+    <div class="contact-grid">
+      {
+        cards.map((c) => (
+          <a
+            class="card contact-card reveal"
+            href={c.href}
+            data-track={c.track}
+            target={c.external ? '_blank' : undefined}
+            rel={c.external ? (c.me ? 'noopener me' : 'noopener') : undefined}
+          >
+            <Icon name={c.icon} aria-hidden="true" />
+            <h2>{c.title}</h2>
+            <p>{c.text}</p>
+          </a>
+        ))
+      }
+    </div>
+    <p style="color:var(--text-mute);margin-top:1.5rem;font-size:0.9rem">
+      <Icon name="lucide:map-pin" style="display:inline;width:16px;height:16px;vertical-align:-3px" aria-hidden="true" /> Based in {profile.location} (IST, UTC+5:30).
+    </p>
+  </section>
+</BaseLayout>
