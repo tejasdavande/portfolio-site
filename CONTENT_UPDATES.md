@@ -20,6 +20,11 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 - **Enterprise AI projects** use an "Enterprise" badge rather than "Production".
 - **Contact:** tejasdavande369@gmail.com, LinkedIn, GitHub, resume. No phone number on the site.
 
+## 2026-11-26 — realtime-chat-gateway case study
+
+- **Case studies:** added Realtime Chat Gateway (open source, order 11): Socket.io on the Redis adapter, JWT handshake auth, room access rules, presence, MongoDB history, notification fanout, two-instance end-to-end tests.
+- **Numbers used:** none beyond what's in the repo (2 app instances in the end-to-end tests).
+
 ## Not on the site yet
 
 | Item | Why not / when |
@@ -28,7 +33,7 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 | Client incident figures (refund amounts, duplicate-payout totals) | Client-sensitive. Covered in general terms only. |
 | ~40K API calls per peak cycle | Resume only |
 | Cost savings, DB size, test coverage, deploy frequency | Not measured yet. Don't add estimates. |
-| Showcase repos 3–7 | Add a case study each once the repo has real code on GitHub |
+| Case study for stripe-commerce-engine and each later showcase repo | Add one once the repo has real code on GitHub |
 | Technical blog posts | Planned. Biggest long-term source of search traffic. |
 
 ## Rules for future updates
