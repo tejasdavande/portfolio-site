@@ -25,6 +25,12 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 - **Case studies:** added Realtime Chat Gateway (open source, order 11): Socket.io on the Redis adapter, JWT handshake auth, room access rules, presence, MongoDB history, notification fanout, two-instance end-to-end tests.
 - **Numbers used:** none beyond what's in the repo (2 app instances in the end-to-end tests).
 
+## 2026-11-26 — stripe-commerce-engine case study, async-media-pipeline rewrite
+
+- **Case studies:** added Stripe Commerce Engine (open source, order 12): stock reservation, Idempotency-Key checkout, Stripe PaymentIntents, signed and deduplicated webhooks, unpaid order expiry, transactional outbox to RabbitMQ, a consumer with a dead-letter queue.
+- **Async Media Pipeline:** rewritten now that the repo is feature complete (BullMQ workers, Sharp thumbnails, FFmpeg HLS ladder, HLS playback through the API, CORS). No longer marked in progress, period Oct 2026.
+- **Numbers used:** none beyond what's in the repos (3 of 10 concurrent checkouts for 3 units in stock, 2 GB max upload, 2 queues, 720p + 480p ladder).
+
 ## Not on the site yet
 
 | Item | Why not / when |
@@ -33,7 +39,7 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 | Client incident figures (refund amounts, duplicate-payout totals) | Client-sensitive. Covered in general terms only. |
 | ~40K API calls per peak cycle | Resume only |
 | Cost savings, DB size, test coverage, deploy frequency | Not measured yet. Don't add estimates. |
-| Case study for stripe-commerce-engine and each later showcase repo | Add one once the repo has real code on GitHub |
+| Case study for each later showcase repo (rag-search-service onwards) | Add one once the repo has real code on GitHub |
 | Technical blog posts | Planned. Biggest long-term source of search traffic. |
 
 ## Rules for future updates
