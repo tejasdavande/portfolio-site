@@ -31,6 +31,11 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 - **Async Media Pipeline:** rewritten now that the repo is feature complete (BullMQ workers, Sharp thumbnails, FFmpeg HLS ladder, HLS playback through the API, CORS). No longer marked in progress, period Oct 2026.
 - **Numbers used:** none beyond what's in the repos (3 of 10 concurrent checkouts for 3 units in stock, 2 GB max upload, 2 queues, 720p + 480p ladder).
 
+## 2026-12-14 — rag-search-service case study
+
+- **Case studies:** added RAG Search Service (open source, order 13): Markdown/HTML/PDF ingestion, two chunking strategies, hybrid BM25 + kNN search fused with RRF, optional reranking, streamed answers with citations, document list/delete, retrieval and faithfulness evals.
+- **Numbers used:** none beyond what's in the repo (30 eval questions). The CI recall numbers come from fake embeddings and aren't quoted. The faithfulness eval hasn't run against a real model yet, so no result is claimed.
+
 ## Not on the site yet
 
 | Item | Why not / when |
@@ -39,7 +44,7 @@ Built as a multi-page Astro site to replace the single-page github.io site.
 | Client incident figures (refund amounts, duplicate-payout totals) | Client-sensitive. Covered in general terms only. |
 | ~40K API calls per peak cycle | Resume only |
 | Cost savings, DB size, test coverage, deploy frequency | Not measured yet. Don't add estimates. |
-| Case study for each later showcase repo (rag-search-service onwards) | Add one once the repo has real code on GitHub |
+| Case study for each later showcase repo (llm-gateway onwards) | Add one once the repo has real code on GitHub |
 | Technical blog posts | Planned. Biggest long-term source of search traffic. |
 
 ## Rules for future updates
